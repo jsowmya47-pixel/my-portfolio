@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sowmya | Frontend Developer</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.ico">
+
+  <!-- ScrollReveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <style>
+    :root{
+      --pink:#f7c1d9;
+      --pink-dark:#f29cc2;
+      --bg:#fff7fb;
+      --text:#2b2b2b;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:var(--bg);color:var(--text);overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+
+    /* Cursor Glow */
+    .cursor{
+      width:25px;height:25px;border-radius:50%;
+      position:fixed;top:0;left:0;pointer-events:none;
+      background:radial-gradient(circle, var(--pink-dark), transparent 60%);
+      transform:translate(-50%,-50%);
+      z-index:999;
+    }
+
+    /* Header */
+    header{
+      position:fixed;top:0;left:0;width:100%;
+      background:rgba(255,255,255,.7);
+      backdrop-filter:blur(10px);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 40px;z-index:100;
+    }
+    header h1{font-size:22px;font-weight:700;color:var(--pink-dark);}
+
+    nav ul{display:flex;gap:25px;list-style:none;}
+    nav li{position:relative;}
+    nav li::after{
+      content:'';position:absolute;left:0;bottom:-5px;
+      width:0;height:2px;background:var(--pink-dark);transition:.3s;
+    }
+    nav li:hover::after{width:100%;}
+
+    .menu{display:none;font-size:28px;cursor:pointer;}
+
+    section{min-height:100vh;padding:120px 10%;}
+
+    /* Home */
+    .home{display:flex;align-items:center;justify-content:space-between;gap:40px;}
+    .home-text h2{font-size:48px;}
+    .home-text h2 span{color:var(--pink-dark);}
+
+    .typing{
+      font-size:20px;margin-top:10px;color:#555;
+      animation:fadeUp 2s infinite alternate;
+    }
+
+    @keyframes fadeUp{from{opacity:.4;}to{opacity:1;}}
+
+    .profile{
+      width:260px;height:260px;border-radius:50%;
+      background:var(--pink);
+      display:flex;align-items:center;justify-content:center;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .profile img{
+      width:230px;height:230px;border-radius:50%;object-fit:cover;
+    }
+
+    @keyframes float{50%{transform:translateY(-15px);}}
+
+    /* About */
+    .about p{max-width:700px;line-height:1.8;font-size:16px;}
+
+    /* Skills */
+    .skills .bar{margin:20px 0;}
+    .skills span{font-weight:600;}
+    .progress{
+      height:10px;background:#eee;border-radius:20px;overflow:hidden;
+    }
+    .progress div{
+      height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink-dark));
+      border-radius:20px;transition:2s;
+    }
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+    .card{
+      background:white;padding:25px;border-radius:20px;
+      box-shadow:0 20px 40px #f4b6c2;
+      transition:.4s;
+    }
+    .card:hover{transform:translateY(-10px) scale(1.03);}
+
+    .project-card .overlay{
+position:absolute;inset:0;
+background:rgba(247,193,217,.9);
+display:flex;align-items:center;justify-content:center;
+opacity:0;transition:.4s;
+}
+
+
+.project-card:hover .overlay{opacity:1;}
+
+
+.overlay a{
+padding:12px 25px;border-radius:30px;
+background:white;color:#f4b6c2;font-weight:600;
+transform:scale(.8);transition:.3s;
+}
+
+
+.project-card:hover .overlay a{transform:scale(1);}
+
+    /* Contact */
+   /* Contact */
+
+    /* Contact */
+form {
+  max-width: 500px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background: #ffe6f1;        /* light pink background */
+  color: #e89aaa;             /* soft pink text */
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: var(--pink-dark); /* darker pink button */
+  color: #fff;                  /* text white for contrast */
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #f4b6c2;         /* optional hover pink */
+  transform: scale(1.05);
+}
+
+
+
+    /* Mobile */
+    @media(max-width:768px){
+      nav ul{position:fixed;top:70px;right:-100%;flex-direction:column;
+        background:white;width:200px;height:100vh;padding:30px;transition:.4s;}
+      nav ul.active{right:0;}
+      .menu{display:block;}
+      .home{flex-direction:column;text-align:center;}
+    }
+
+
+    .contact-section{
+  text-align:center;
+  padding:120px 12%;
+  background:linear-gradient(180deg,#fff7f9,#fdecef);
+}
+
+.contact-title{
+  font-size:2.8rem;
+  font-weight:600;
+  background:linear-gradient(90deg,#f4b6c2,#e89aaa);
+  -webkit-background-clip:text;
+  color:transparent;
+  margin-bottom:14px;
+  animation:fadeUp 1s ease forwards;
+}
+
+.contact-sub{
+  font-size:1.1rem;
+  color:#6b4b52;
+  margin-bottom:40px;
+  animation:fadeUp 1.3s ease forwards;
+}
+
+.contact-buttons{
+  display:flex;
+  justify-content:center;
+  gap:26px;
+  flex-wrap:wrap;
+}
+
+.contact-btn{
+  padding:16px 36px;
+  border-radius:40px;
+  background:linear-gradient(90deg,#f4b6c2,#e89aaa);
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  font-size:1rem;
+  box-shadow:0 15px 30px rgba(232,154,170,0.35);
+  transition:0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* hover animation */
+.contact-btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.25);
+  opacity:0;
+  transition:.4s;
+}
+
+.contact-btn:hover::after{
+  opacity:1;
+}
+
+.contact-btn:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 25px 45px rgba(232,154,170,0.45);
+}
+
+/* reveal animation */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:none}
+}
+
+  </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header>
+  <h1>sowmya</h1>
+  <nav>
+    <ul id="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="menu" id="menu">☰</div>
+</header>
+
+<section class="home" id="home">
+  <div class="home-text">
+    <h2>Hi, I'm <span>Jatoth sowmya nayak!</span></h2>
+    <div class="typing">Web Developer • Frontend Developer</div>
+  </div>
+  <div class="profile">
+    <img src="profile.jpeg" alt="profile">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>
+    hey😊! i'm jatoth sowmya nayak,<br>
+    currently, i'm doing my B.TECH(higther-education) in MALLA REDDY ENGINEERING COLLEGE.<br>
+    i have leart <h4><span>HTML,CSS,PYTHON</span></h4> in my tranning period🤖.
+    i'm interseted in culturel programs. and I design digital spaces where simplicity meets motion. I enjoy creating calm, visually pleasing web experiences that feel smooth, modern, and thoughtfully crafted. Every project I build focuses on balance, detail, and a clean user journey.<br>
+    that's it about me!
+
+
+  </p>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+
+  <div class="bar"><span>HTML</span>
+    <div class="progress"><div data-width="90%"></div></div>
+  </div>
+  <div class="bar"><span>CSS</span>
+    <div class="progress"><div data-width="85%"></div></div>
+  </div>
+  <div class="bar"><span>JavaScript</span>
+    <div class="progress"><div data-width="75%"></div></div>
+  </div>
+  <div class="bar"><span>Python</span>
+    <div class="progress"><div data-width="75%"></div></div>
+  </div>
+  <div class="bar"><span>C</span>
+    <div class="progress"><div data-width="75%"></div></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <!---coffe shop project!!!!!-->
+
+    <div class="card project-card">
+        <h3>Animated coffe shop website🍵</h3>
+   <div class="overlay">
+        <a href=" https://jsowmya47-pixel.github.io/frontend/" target="_blank">Explore Website →</a>
+      </div>
+      </div>
+    <div class="card project-card">
+        <h3>Clothing Website©️</h3>
+        <div class="overlay">
+            <a href="https://jsowmya47-pixel.github.io/clothing-brand/" target="_blank">Explore Website →</a>
+        </div>
+
+    </div>
+    <div class="card">Landing Page</div>
+  </div>
+</section>
+
+<section class="contact-section reveal" id="contact">
+  <h2 class="contact-title">Contact Me</h2>
+  <p class="contact-sub">
+    Let's connect and create something amazing together!
+  </p>
+
+  <div class="contact-buttons">
+    <a href="mailto:yourmail@gmail.com" class="contact-btn">
+      📧 Email Me
+    </a>
+
+    <a href="https://github.com/yourusername" target="_blank" class="contact-btn">
+      💻 GitHub
+    </a>
+
+    <a href="https://linkedin.com/in/yourusername" target="_blank" class="contact-btn">
+      🔗 LinkedIn
+    </a>
+  </div>
+</section>
+
+
+
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <form>
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <textarea rows="4" placeholder="Message"></textarea>
+    <button>Send</button>
+  </form>
+</section>
+
+
+
+
+<script>
+  /* Cursor */
+  const cursor=document.querySelector('.cursor');
+  document.addEventListener('mousemove',e=>{
+    cursor.style.left=e.clientX+'px';
+    cursor.style.top=e.clientY+'px';
+  });
+
+  /* Mobile Menu */
+  const menu=document.getElementById('menu');
+  const nav=document.getElementById('nav');
+  menu.onclick=()=>nav.classList.toggle('active');
+
+  /* Skill Animation */
+  const bars=document.querySelectorAll('.progress div');
+  window.addEventListener('scroll',()=>{
+    bars.forEach(bar=>{
+      const pos=bar.getBoundingClientRect().top;
+      if(pos<window.innerHeight) bar.style.width=bar.dataset.width;
+    })
+  });
+
+  /* Scroll Reveal */
+  ScrollReveal().reveal('section',{distance:'60px',duration:1200,origin:'bottom',interval:200});
+</script>
+
+</body>
+</html>
